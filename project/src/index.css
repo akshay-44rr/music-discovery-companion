@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --spotify-green: 29, 185, 84;
+    --bg-dark: 18, 18, 18;
+  }
+
+  body {
+    @apply bg-spotify-dark text-white antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) rgba(255, 255, 255, 0.05);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-spotify-green via-accent-blue to-accent-purple bg-clip-text text-transparent;
+  }
+
+  .glow-green {
+    box-shadow: 0 0 40px rgba(29, 185, 84, 0.3);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    @apply bg-white/10 transform scale-[1.02];
+  }
+
+  .music-card {
+    @apply relative overflow-hidden rounded-xl bg-spotify-dark-card transition-all duration-300;
+  }
+
+  .music-card:hover {
+    @apply bg-spotify-dark-hover;
+  }
+
+  .music-card:hover .play-btn {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .play-btn {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+  }
+
+  .shimmer-loading {
+    background: linear-gradient(90deg, #282828 25%, #3E3E3E 50%, #282828 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .ai-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
+    background: linear-gradient(135deg, rgba(29, 185, 84, 0.2), rgba(0, 187, 249, 0.2));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .section-heading {
+    @apply text-xl font-bold text-white tracking-tight;
+  }
+
+  .input-search {
+    @apply w-full bg-spotify-dark-elevated text-white placeholder-gray-400 px-4 py-3 rounded-xl border border-white/5 focus:border-spotify-green focus:outline-none focus:ring-2 focus:ring-spotify-green/20 transition-all;
+  }
+}
+
+@layer utilities {
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  .bg-mesh-gradient {
+    background:
+      radial-gradient(at 40% 20%, rgba(29, 185, 84, 0.15) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(0, 187, 249, 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, rgba(155, 93, 229, 0.1) 0px, transparent 50%),
+      radial-gradient(at 80% 50%, rgba(241, 91, 181, 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(254, 228, 64, 0.1) 0px, transparent 50%);
+  }
+}
