@@ -73,11 +73,16 @@ export function useMusicDiscovery() {
     setState(prev => ({ ...prev, isLoading: true }));
 
     try {
-      const [artist, topTracks, related] = await Promise.all([
-        spotifyApi.getArtist(artistId),
-        spotifyApi.getArtistTopTracks(artistId),
-        spotifyApi.getRelatedArtists(artistId),
-      ]);
+      const artist = await spotifyApi.getArtist(artistId);
+      const topTracks = await spotifyApi.getArtistTopTracks(artistId);
+
+      let related: { artists: SpotifyArtist[] } = { artists: [] };
+
+      try {
+        related = await spotifyApi.getRelatedArtists(artistId);
+      } catch (e) {
+        console.warn("Related artists unavailable", e);
+      }
 
       const tracks = topTracks.tracks || [];
       const relatedArtists = related.artists?.slice(0, 10) || [];

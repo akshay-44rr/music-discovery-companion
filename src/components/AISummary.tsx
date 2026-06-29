@@ -24,38 +24,38 @@ export function AISummary({ recommendations, query }: AISummaryProps) {
           <p className="text-gray-300 leading-relaxed mb-4">{recommendations.summary}</p>
 
           <div className="grid md:grid-cols-2 gap-4">
-            {recommendations.topPicks.length > 0 && (
+            {recommendations.topPicks?.length > 0 && (
               <div className="space-y-2">
                 <h4 className="text-sm font-semibold text-white flex items-center gap-2">
                   <ChevronRight className="w-4 h-4 text-spotify-green" />
                   Top Picks
                 </h4>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  {recommendations.topPicks.slice(0, 5).join(' • ')}
+                  {recommendations.topPicks?.slice(0, 5).join(' • ')}
                 </p>
               </div>
             )}
 
-            {recommendations.similarArtists.length > 0 && (
+            {recommendations.similarArtists?.length > 0 && (
               <div className="space-y-2">
                 <h4 className="text-sm font-semibold text-white flex items-center gap-2">
                   <ChevronRight className="w-4 h-4 text-accent-blue" />
                   Similar Artists
                 </h4>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  {recommendations.similarArtists.slice(0, 5).join(' • ')}
+                  {recommendations.similarArtists?.slice(0, 5).join(' • ')}
                 </p>
               </div>
             )}
 
-            {recommendations.hiddenGems.length > 0 && (
+            {recommendations.hiddenGems?.length > 0 && (
               <div className="space-y-2">
                 <h4 className="text-sm font-semibold text-white flex items-center gap-2">
                   <ChevronRight className="w-4 h-4 text-accent-purple" />
                   Hidden Gems
                 </h4>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  {recommendations.hiddenGems.slice(0, 4).join(' • ')}
+                  {recommendations.hiddenGems?.slice(0, 4).join(' • ')}
                 </p>
               </div>
             )}
